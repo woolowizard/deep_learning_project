@@ -1,0 +1,32 @@
+# Paths
+experiment_name: adam_pretrained_full_lr1e-4_simple
+results_root: experiments
+dataset_path: data/chexpert
+
+# Model configuration
+pretrained: false
+hf_model: google/vit-base-patch16-224
+layer_norm_eps: 1.0e-5
+p_dropout: 0.0
+
+# Training configuration
+optimizer: Adam
+lr: 1.0e-4
+head_lr: 1.0e-4
+betas: [0.9, 0.999]
+weight_decay: 0.0
+epochs: 30 
+head_epochs: 5
+patience: 5
+batch_size: 32
+scheduler: none
+warmup_fraction: 0.0
+min_lr_ratio: 0.01
+
+# Execution params
+seed: 42
+split_seed: 42
+num_workers: 2
+debug: false
+device: auto
+mode: train 
